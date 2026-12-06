@@ -1,0 +1,64 @@
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Book Details{% endblock %}
+
+{% block content %}
+
+<div class="detail-container">
+
+    <h1>{{ book.title }}</h1>
+
+    <div class="detail-content">
+
+        <p><strong>Author:</strong> {{ book.author }}</p>
+
+        <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+
+        <p><strong>Genre:</strong> {{ book.genre }}</p>
+
+        <p><strong>Published Year:</strong> {{ book.published_year }}</p>
+
+        <p><strong>Number of Copies:</strong> {{ book.number_of_copies }}</p>
+
+        <p>
+            <strong>Availability:</strong>
+
+            {% if book.is_available %}
+                <span class="available">Available</span>
+            {% else %}
+                <span class="unavailable">Unavailable</span>
+            {% endif %}
+        </p>
+
+        <p><strong>Description:</strong></p>
+
+        <div class="description">
+            {{ book.description|linebreaks }}
+        </div>
+
+        <p><strong>Created At:</strong> {{ book.created_at }}</p>
+
+        <p><strong>Updated At:</strong> {{ book.updated_at }}</p>
+
+    </div>
+
+    <div class="form-buttons">
+
+        <a href="{% url 'book_update' book.pk %}" class="btn">
+            Edit Book
+        </a>
+
+        <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger">
+            Delete Book
+        </a>
+
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

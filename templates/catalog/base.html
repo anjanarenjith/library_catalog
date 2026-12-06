@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Library Book Catalog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'book_list' %}" class="logo">Library Catalog</a>
+
+            <div class="nav-links">
+                <a href="{% url 'book_list' %}">Home</a>
+                <a href="{% url 'book_create' %}">Add Book</a>
+               
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>Library Book Catalog | Django Project</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Book List{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Library Books</h1>
+        <p>Explore and manage your book collection.</p>
+    </div>
+
+    <a href="{% url 'book_create' %}" class="btn">+ Add New Book</a>
+</div>
+
+<form method="GET" class="filter-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search title, author or ISBN"
+        value="{{ search }}"
+    >
+
+    <select name="genre">
+        <option value="">All Genres</option>
+
+        {% for value, label in genres %}
+            <option value="{{ value }}"
+                {% if selected_genre == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Search</button>
+
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">
+        Clear
+    </a>
+
+</form>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Copies</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for book in page_obj %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.genre }}</td>
+                <td>{{ book.published_year }}</td>
+                <td>{{ book.number_of_copies }}</td>
+
+                <td>
+                    {% if book.is_available %}
+                        <span class="available">Available</span>
+                    {% else %}
+                        <span class="unavailable">Unavailable</span>
+                    {% endif %}
+                </td>
+
+                <td class="actions">
+                    <a href="{% url 'book_detail' book.pk %}">View</a>
+                    <a href="{% url 'book_update' book.pk %}">Edit</a>
+                    <a href="{% url 'book_delete' book.pk %}">Delete</a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="8" class="empty">
+                    No books found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search|urlencode }}&genre={{ selected_genre|urlencode }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search|urlencode }}&genre={{ selected_genre|urlencode }}">
+            Next
+        </a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+{% endblock %}
