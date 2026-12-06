@@ -25,7 +25,3 @@ Built with Django's Model-View-Template (MVT) architecture, the system supports 
 - Published year and number of copies validation.
 - Django Admin Panel for administrative management.
 
-
-## Purpose
-
-This project was developed to practise Django web development concepts, including models, ModelForms, views, URL routing, template inheritance, form validation, database operations, and Django administration.
